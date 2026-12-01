@@ -1,5 +1,5 @@
-@page "/clinic/anamnesis/edit"
-@page "/clinic/anamnesis/edit/{id:Guid}"
+@page "/clinic/anamnesis/edit0010001"
+@page "/clinic/anamnesis/edit0010001/{id:Guid}"
 
 @rendermode InteractiveServer
 @inherits AuthenticatedPageBase
@@ -14,10 +14,55 @@
 
 @* SELEÇÃO DO CLIENTE *@
 
-<ModelSelector ModelType="@ModelType" ModelCode="@ModelCode" JsonModel="@JsonAnamnese" />
+<div class="overflow-y-visible overflow-x-visible">
+
+    <MudFocusTrap>
+    
+        <EditForm Model=@Model OnValidSubmit="OnSubmitAsync" FormName="UpdateModel">
+
+            <Morris.Blazor.Validation.Validate />
+
+            @* <ModelSelector ModelType="@ModelType" ModelCode="@ModelCode" JsonModel="@JsonAnamnese" Model="@Model" /> *@
+
+
+            <div class="card">
+                <div class="card-header align-items-center d-flex">
+                    <h6 class="card-title mb-0 flex-grow-1">Hábitos Diários</h6>
+                </div>
+                <div class="card-body">
+
+                    <div class="row">
+                        <div class="col-xxl-2 col-md-4">
+                            <label for="sessionDate" class="form-label">Pratica Esportes</label>
+
+                            <input type="radio" class="form-check-input" id="practicesSportsSim" checked="@(() => Model?.PraticaEsporte == true)" group="practicesSports" />                    
+                            <label class="form-check-label" for="practicesSportsSim">Sim</label>
+                            
+                            <input type="radio" class="form-check-input" id="practicesSportsNao" checked="@(() => Model?.PraticaEsporte == false)" group="practicesSports" />
+                            <label class="form-check-label" for="practicesSportsNao">Não</label>                            
+                        </div>
+
+                        @* <div class="col-12">
+                            <label for="obs" class="form-label">Procedimento</label>
+                            <InputTextArea @bind-Value="Model!.Observation" class="form-control" id="obs" rows="10" />
+                            <ValidationMessage For="() => Model!.Observation" />
+                        </div> *@
+                    </div>
+                </div>
+            </div>
+
+
+        </EditForm>
+    </MudFocusTrap>
+</div>
+
+
+
 
 @code {
     [Parameter] public Guid? Id { get; set; }
+
+    private Anamnesis0010001Model? Model { get; set; }
 
     private AnamnesisModelTypeEnum? ModelType { get;set;} = AnamnesisModelTypeEnum.None;
     private string? ModelCode {get;set;} = "";
@@ -25,8 +70,34 @@
 
     protected override async Task OnInitializedAsync()
     {
+        Model ??= new Anamnesis0010001Model();
+
         ModelType = AnamnesisModelTypeEnum.MedicalSpa;
         ModelCode = "0001";
         JsonAnamnese = "{ model: '0001' }";
+    }
+
+    private async Task OnSubmitAsync()
+    {
+        try
+        {
+            if (Model == null)
+                return;
+
+            @* if (Id == null)
+            {
+                await AnamnesisService.CreateAnamnesisAsync(Model);
+            }
+            else
+            {
+                await AnamnesisService.UpdateAnamnesisAsync(Id.Value, Model);
+            } *@
+
+            NavigationManager.NavigateTo("/clinic/anamnesis");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Erro ao salvar anamnese");
+        }
     }
 }

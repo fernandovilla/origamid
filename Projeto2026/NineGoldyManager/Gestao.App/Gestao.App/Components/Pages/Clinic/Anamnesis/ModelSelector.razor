@@ -7,12 +7,13 @@
 {
     @if (ModelCode == "0001") 
     {
-        <Anamnesis0010001 JsonModel="@JsonModel" />
+        <Anamnesis0010001 JsonModel="@JsonModel" Model="@Model" />
     }
 }
 
 
 @code {
+    [Parameter] public Anamnesis0010001Model? Model { get; set; }
     [Parameter] public AnamnesisModelTypeEnum? ModelType { get; set; }
 
     [Parameter] public string? ModelCode { get; set; }

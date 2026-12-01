@@ -1,7 +1,39 @@
-<p>[Anamnesis - Modelo Renderizado]</p>
+
+
+<div class="card">
+    <div class="card-header align-items-center d-flex">
+        <h6 class="card-title mb-0 flex-grow-1">Hábitos Diários</h6>
+    </div>
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-xxl-2 col-md-4">
+                <label for="sessionDate" class="form-label">Pratica Esportes</label>
+                <div class="d-flex">                    
+                    @* <InputRadio @bind-Value="Model!.PraticaEsporte" class="form-check-input" id="practicesSportsSim" checked="@(() => Model?.PraticaEsporte == true)" />                    
+                    <label class="form-check-label" for="practicesSportsSim">Sim</label>
+                    
+                    <InputRadio @bind-Value="Model!.PraticaEsporte" class="form-check-input" id="practicesSportsNao" checked="@(() => Model?.PraticaEsporte == false)" />                    
+                    <label class="form-check-label" for="practicesSportsNao">Não</label> *@
+                </div>
+            </div>
+
+            @* <div class="col-12">
+                <label for="obs" class="form-label">Procedimento</label>
+                <InputTextArea @bind-Value="Model!.Observation" class="form-control" id="obs" rows="10" />
+                <ValidationMessage For="() => Model!.Observation" />
+            </div> *@
+        </div>
+    </div>
+</div>
+
 
 @code{
-    [Parameter] public string? JsonModel { get; set; }
+    [Parameter] public Anamnesis0010001Model? Model { get; set; }
+    [Parameter] public EventCallback<Anamnesis0010001Model> ModelChanged { get; set; }
+    [Parameter] public string? JsonModel { get; set; }  
+
+    
 
 
 }
