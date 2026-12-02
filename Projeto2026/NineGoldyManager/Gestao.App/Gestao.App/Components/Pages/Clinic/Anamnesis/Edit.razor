@@ -1,5 +1,6 @@
 @page "/clinic/anamnesis/edit0010001"
 @page "/clinic/anamnesis/edit0010001/{id:Guid}"
+@using Gestao.App.Components.Pages.Clinic.Anamnesis.MedSpa
 
 @rendermode InteractiveServer
 @inherits AuthenticatedPageBase
@@ -31,23 +32,145 @@
                 </div>
                 <div class="card-body">
 
-                    <div class="row">
-                        <div class="col-xxl-2 col-md-4">
-                            <label for="sessionDate" class="form-label">Pratica Esportes</label>
-
-                            <input type="radio" class="form-check-input" id="practicesSportsSim" checked="@(() => Model?.PraticaEsporte == true)" group="practicesSports" />                    
-                            <label class="form-check-label" for="practicesSportsSim">Sim</label>
-                            
-                            <input type="radio" class="form-check-input" id="practicesSportsNao" checked="@(() => Model?.PraticaEsporte == false)" group="practicesSports" />
-                            <label class="form-check-label" for="practicesSportsNao">Não</label>                            
+                    <div class="row">  
+                        <div class="col-md-3">
+                            Pratica Esportes
+                            <InputYesNo Group="esporte" @bind-Value="Model!.PraticaEsporte" />
                         </div>
 
-                        @* <div class="col-12">
-                            <label for="obs" class="form-label">Procedimento</label>
-                            <InputTextArea @bind-Value="Model!.Observation" class="form-control" id="obs" rows="10" />
-                            <ValidationMessage For="() => Model!.Observation" />
-                        </div> *@
+                        @if (Model.PraticaEsporte)
+                        {
+                            <div class="col-md-9">
+                                Quais:
+                                <InputText type="text" @bind-Value="Model!.QuaisEsporte" class="form-control" id="inputEsportes" />                            
+                            </div>    
+                        }                        
                     </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Usa lentes de contato
+                            <InputYesNo Group="lentes-contato" @bind-Value="Model!.UsaLentesContato" />
+                        </div>
+
+                        @if(Model.UsaLentesContato){
+                            <div class="col-md-9">
+                                Quais:
+                                <InputText type="text" @bind-Value="Model!.QuaisLentesContato" class="form-control" id="inputLentes" />                            
+                            </div>    
+                        }
+
+                    </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Diabético                                                        
+                            <InputYesNo Group="diabetico" @bind-Value="Model!.Diabetico" />                                                                                                                
+                        </div>
+                    </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Tabagismo
+                            <InputYesNo Group="tabagismo" @bind-Value="Model!.Tabagismo" />                                                        
+                        </div>
+                        
+                        @if(Model.Tabagismo)
+                        {
+                            <div class="col-md-9">
+                                Quantidade de cigarros/dia:
+                                <InputText type="text" @bind-Value="Model!.CigarrosDiaTabagismo" class="form-control" id="inputTabagismo" />                            
+                            </div>    
+                        }                           
+                    </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Ingestão de álcool
+                            <InputYesNo Group="alcool" @bind-Value="Model!.BebidaAlcoolica" />                                                        
+                        </div>
+
+                        @if(Model.BebidaAlcoolica)
+                        {
+                            <div class="col-md-9">
+                                Frequência
+                                <InputText type="text" @bind-Value="Model!.FrequenciaBebidaAlcoolica" class="form-control" id="inputAlcool" />                            
+                            </div>    
+                        }
+                    </div>
+
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Drogas
+                            <InputYesNo Group="drogas" @bind-Value="Model!.Drogas" />                                                        
+                        </div>
+
+                        @if(Model.Drogas)
+                        {
+                            <div class="col-md-9">
+                                Quais
+                                <InputText @bind-Value="Model!.QuaisDrogas" class="form-control" id="inputDrogas" />                            
+                            </div>    
+                        }
+                    </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-5 col-lg-3">
+                            Qualidade do sono
+                            <InputQualidadeSono @bind-Value="Model!.QualidadeSono" />                                                        
+                        </div>
+                        
+                        <div class="col-md-7 col-lg-9">
+                            Quantas Horas/Noite
+                            <InputText @bind-Value="Model!.HorasNoiteSono" class="form-control" id="inputSono" />                            
+                        </div>                            
+                    </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Exposição ao sol                                                       
+                            <InputYesNo Group="exposicao-sol" @bind-Value="Model!.ExposicaoSol" />                                                                                                                
+                        </div>
+                    </div>
+
+                    <div class="row mt-2 d-flex">  
+                        <div class="col-md-3">
+                            Filtro solar
+                            <InputYesNo Group="filtro-solar" @bind-Value="Model!.UsaFiltroSolar" />                                                                                                                
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">                          
+                        <div class="col-12">
+                            Ingestão de água (copos/dia)
+                            <InputText @bind-Value="Model!.CoposAguaDia" class="form-control" id="inputAgua" />                            
+                        </div>                            
+                    </div>
+
+                    <div class="row mt-2">                          
+                        <div class="col-12">
+                            Alimentos de preferência
+                            <InputText @bind-Value="Model!.AlimentosPreferencia" class="form-control" id="inputAlimentos" />                            
+                        </div>                            
+                    </div>
+
+                    <div class="row mt-2">                          
+                        <div class="col-12">
+                            Dieta
+                            <InputText @bind-Value="Model!.Dieta" class="form-control" id="inputDieta" />                            
+                        </div>                            
+                    </div>
+
+                    <div class="row mt-2">                          
+                        <div class="col-12">
+                            Funcionamento intestinal
+                            <InputText @bind-Value="Model!.FuncionamentoIntestino" class="form-control" id="inputIntestino" />                            
+                        </div>                            
+                    </div>
+
+
+
                 </div>
             </div>
 
