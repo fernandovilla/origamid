@@ -32,9 +32,9 @@ namespace Gestao.Domain.Model.Anamnesis
         public string? HorasNoiteSono { get; set; }
 
         public bool ExposicaoSol { get; set; } = false;
-        public bool UsaProtetorSolar { get; set; } = false;
+        public bool UsaFiltroSolar { get; set; } = false;
 
-        public int CoposAguaDia { get; set; } = 0;
+        public string CoposAguaDia { get; set; } 
         public QualidadeAlimentacaoEnum QualidadeAlimentacao { get; set; } = QualidadeAlimentacaoEnum.Saudavel;
         public string? AlimentosPreferencia { get; set; }
         public string? Dieta { get; set; }

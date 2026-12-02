@@ -1,0 +1,31 @@
+ <div>
+    <input type="radio" class="btn-check" name="sono" id="sono-boa" autocomplete="off" checked="@(Value == QualidadeSonoEnum.Boa)" @onchange="@(() => Value = QualidadeSonoEnum.Boa)">
+    <label class="btn btn-outline-primary" for="sono-boa">Boa</label>
+    
+    <input type="radio" class="btn-check" name="sono" id="sono-regular" autocomplete="off" checked="@(Value == QualidadeSonoEnum.Regular)" @onchange="@(() => Value = QualidadeSonoEnum.Regular)">
+    <label class="btn btn-outline-primary" for="sono-regular">Regular</label>
+
+    <input type="radio" class="btn-check" name="sono" id="sono-ruim" autocomplete="off" checked="@(Value == QualidadeSonoEnum.Ruim)" @onchange="@(() => Value = QualidadeSonoEnum.Ruim)">
+    <label class="btn btn-outline-primary" for="sono-ruim">Ruim</label>    
+</div>      
+
+@code {
+    [Parameter] public string? Group {get;set;} = "options-outlined";
+
+    [Parameter] public QualidadeSonoEnum Value
+    {
+        get => _value;
+        set
+        {
+            if (_value != value)
+            {
+                _value = value;
+                ValueChanged.InvokeAsync(value);
+            }
+        }
+    }
+    
+    [Parameter] public EventCallback<QualidadeSonoEnum> ValueChanged {get;set;}
+
+    private QualidadeSonoEnum _value;
+}

@@ -1,0 +1,28 @@
+ <div>
+    <input type="radio" class="btn-check" name="@Group" id="@($"{Group}-opt-no")" autocomplete="off" checked="@(Value == false)" @onchange="@(() => Value = false)">
+    <label class="btn btn-outline-primary" for="@($"{Group}-opt-no")">Não</label>
+    
+    <input type="radio" class="btn-check" name="@Group" id="@($"{Group}-opt-yes")" autocomplete="off" checked="@(Value == true)" @onchange="@(() => Value = true)">
+    <label class="btn btn-outline-primary" for="@($"{Group}-opt-yes")">Sim</label>
+</div>      
+
+@code {
+    [Parameter] public string? Group {get;set;} = "options-outlined";
+
+    [Parameter] public bool Value
+    {
+        get => _value;
+        set
+        {
+            if (_value != value)
+            {
+                _value = value;
+                ValueChanged.InvokeAsync(value);
+            }
+        }
+    }
+    
+    [Parameter] public EventCallback<bool> ValueChanged {get;set;}
+
+    private bool _value;
+}
