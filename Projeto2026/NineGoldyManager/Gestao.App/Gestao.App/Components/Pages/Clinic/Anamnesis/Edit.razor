@@ -31,35 +31,46 @@
                     <h6 class="card-title mb-0 flex-grow-1">Hábitos Diários</h6>
                 </div>
                 <div class="card-body">
+@*
+	xs  <576px	
+    sm  ≥576px	
+    md  ≥768px	
+    lg  ≥992px	
+    xl  ≥1200px	
+    xxl ≥1400px
+*@                    
 
                     <div class="row">  
-                        <div class="col-md-3">
-                            Pratica Esportes
-                            <InputYesNo Group="esporte" @bind-Value="Model!.PraticaEsporte" />
-                        </div>
+                        <div class="d-flex flex-wrap">
+                            <div>
+                                Pratica Esportes:
+                                <InputYesNo Group="esporte" @bind-Value="Model!.PraticaEsporte" />
+                            </div>
 
-                        @if (Model.PraticaEsporte)
-                        {
-                            <div class="col-md-9">
-                                Quais:
-                                <InputText type="text" @bind-Value="Model!.QuaisEsporte" class="form-control" id="inputEsportes" />                            
-                            </div>    
-                        }                        
+                            @if (Model.PraticaEsporte)
+                            {
+                                <div class="flex-grow-1 ms-2">
+                                    Quais:
+                                    <InputText type="text" @bind-Value="Model!.QuaisEsporte" class="form-control" id="inputEsportes" />                            
+                                </div>    
+                            }                        
+                        </div>
                     </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
-                            Usa lentes de contato
-                            <InputYesNo Group="lentes-contato" @bind-Value="Model!.UsaLentesContato" />
+                    <div class="row mt-2">  
+                        <div class="d-flex flex-wrap">
+                            <div>
+                                Lentes de contato:
+                                <InputYesNo Group="lentes-contato" @bind-Value="Model!.UsaLentesContato" />
+                            </div>
+
+                            @if(Model.UsaLentesContato){
+                                <div class="flex-grow-1 ms-2">
+                                    Quais:
+                                    <InputText type="text" @bind-Value="Model!.QuaisLentesContato" class="form-control" id="inputLentes" />                            
+                                </div>    
+                            }
                         </div>
-
-                        @if(Model.UsaLentesContato){
-                            <div class="col-md-9">
-                                Quais:
-                                <InputText type="text" @bind-Value="Model!.QuaisLentesContato" class="form-control" id="inputLentes" />                            
-                            </div>    
-                        }
-
                     </div>
 
                     <div class="row mt-2 d-flex">  
@@ -70,14 +81,14 @@
                     </div>
 
                     <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             Tabagismo
                             <InputYesNo Group="tabagismo" @bind-Value="Model!.Tabagismo" />                                                        
                         </div>
                         
                         @if(Model.Tabagismo)
                         {
-                            <div class="col-md-9">
+                            <div class="col-md-10">
                                 Quantidade de cigarros/dia:
                                 <InputText type="text" @bind-Value="Model!.CigarrosDiaTabagismo" class="form-control" id="inputTabagismo" />                            
                             </div>    
@@ -85,7 +96,7 @@
                     </div>
 
                     <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             Ingestão de álcool
                             <InputYesNo Group="alcool" @bind-Value="Model!.BebidaAlcoolica" />                                                        
                         </div>
@@ -128,25 +139,25 @@
                     </div>
 
                     <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             Exposição ao sol                                                       
                             <InputYesNo Group="exposicao-sol" @bind-Value="Model!.ExposicaoSol" />                                                                                                                
                         </div>
-                    </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             Filtro solar
                             <InputYesNo Group="filtro-solar" @bind-Value="Model!.UsaFiltroSolar" />                                                                                                                
                         </div>
-                    </div>
 
-                    <div class="row mt-2">                          
-                        <div class="col-12">
+                        <div class="col-md-4">
                             Ingestão de água (copos/dia)
                             <InputText @bind-Value="Model!.CoposAguaDia" class="form-control" id="inputAgua" />                            
                         </div>                            
                     </div>
+
+                    
+                        
+                    
 
                     <div class="row mt-2">                          
                         <div class="col-12">
@@ -163,13 +174,35 @@
                     </div>
 
                     <div class="row mt-2">                          
-                        <div class="col-12">
+                        <div class="col-md-5 col-lg-2">
                             Funcionamento intestinal
-                            <InputText @bind-Value="Model!.FuncionamentoIntestino" class="form-control" id="inputIntestino" />                            
-                        </div>                            
+                            <InputSelect @bind-Value="Model!.FuncionamentoIntestino" class="form-control" id="inputIntestino">
+                                <option value="@FuncionamentoIntestinoEnum.Uma_Duas_VezesDia">1 ou 2 vezes/dia</option>
+                                <option value="@FuncionamentoIntestinoEnum.Uma_Duas_VezesSemana">1 ou 2 vezes/semana</option>
+                                <option value="@FuncionamentoIntestinoEnum.Tres_Quarto_VezesSemana">3 ou 4 vezes/semana</option>
+                                <option value="@FuncionamentoIntestinoEnum.Mais_Trez_VezesDia">Mais de 3 vezes/dia</option>                                
+                            </InputSelect>
+                        </div>                                                    
+
+                        
+
+
                     </div>
 
 
+                    <div class="row mt-2">                          
+
+                        <div class="col-md-3 col-lg-2">
+                            Ciclo menstrual regular
+                            <InputYesNo Group="menstruacao" @bind-Value="Model!.CicloMenstrualRegular" />
+                        </div>                                                    
+
+                        <div class="col-md-3 col-lg-2">
+                            Data 1º dia da última menstruação
+                            <InputDate @bind-Value="Model!.DataUltimaMenstruacao" class="form-control" id="inputMenstruacao" />                    
+                        </div>                                                    
+                        
+                    </div>
 
                 </div>
             </div>
