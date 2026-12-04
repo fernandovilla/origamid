@@ -11,7 +11,7 @@ namespace Gestao.Domain.Model.Anamnesis
         public Guid? CustomerId { get; set; }
         public Customer? Customer { get; set; }
         
-        #region HabitosDiarios
+        #region Hábitos Diários
 
         public bool PraticaEsporte { get; set; } = false;
         public string? QuaisEsporte { get; set; }
@@ -34,7 +34,7 @@ namespace Gestao.Domain.Model.Anamnesis
         public bool ExposicaoSol { get; set; } = false;
         public bool UsaFiltroSolar { get; set; } = false;
 
-        public string CoposAguaDia { get; set; } 
+        public string? CoposAguaDia { get; set; } 
         public QualidadeAlimentacaoEnum QualidadeAlimentacao { get; set; } = QualidadeAlimentacaoEnum.Saudavel;
         public string? AlimentosPreferencia { get; set; }
         public string? Dieta { get; set; }
@@ -58,7 +58,7 @@ namespace Gestao.Domain.Model.Anamnesis
 
         #endregion
 
-        #region HistoricoClinico
+        #region Histórico Clínico
 
         public bool TratamentoMedico { get; set; } = false;
         public string? QuaisTratamentoMedico { get; set; }
@@ -82,6 +82,33 @@ namespace Gestao.Domain.Model.Anamnesis
         public bool PossuiTendenciaQueloides { get; set; } = false;  
         public bool EplepsiasConvulsao { get; set; } = false;
         public string? QuaisEplepsiasConvulsao { get; set; }
+        public bool AlteracoesPsicologicas { get; set; }
+        public string? QuaisAlteracoesPsicologicas {get;set;}
+        public bool PossuiHerniaAbdominal {get;set;}
+        public bool HipoHipertensaoArterial {get;set;}
+        public bool DisturbioCirculatorio {get;set;}
+        public bool AlteracoesCardiacas {get;set;}
+        public bool DisturbioRenal {get;set;}
+        public bool DisturbioRespiratorio {get;set;}
+        public bool DisturbioGastroIntestinal {get;set;}
+        public bool Estresse {get;set;}
+        public bool ReacaoAlergicaAnestesico {get;set;}
+        public string? QuaisAnestesicos {get;set;}
+
+        #endregion
+
+        #region Histórico Estético e Cirúrgico
+
+        public bool FezTratamentoEstetico {get;set;}
+        public string? QuaisTratamentoEstetico {get;set;}
+        public bool FezTratamentoDermato {get;set;}
+        public string? QuaisTratamentoDermato {get;set;}
+        public bool CirurgiaPlasticaEstetica  {get;set;}
+        public string? QuaisCirurgiaEstetica {get;set;}
+        public bool CirurgiaReparadora {get;set;}
+        public string? QuaisCirurgiaReparadora {get;set;}
+        public bool ImplanteDentario {get;set;}
+        
 
         #endregion
 
