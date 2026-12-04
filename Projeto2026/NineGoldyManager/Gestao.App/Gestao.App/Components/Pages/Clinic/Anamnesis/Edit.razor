@@ -25,12 +25,6 @@
 
             @* <ModelSelector ModelType="@ModelType" ModelCode="@ModelCode" JsonModel="@JsonAnamnese" Model="@Model" /> *@
 
-
-            <div class="card">
-                <div class="card-header align-items-center d-flex">
-                    <h6 class="card-title mb-0 flex-grow-1">Hábitos Diários</h6>
-                </div>
-                <div class="card-body">
 @*
 	xs  <576px	
     sm  ≥576px	
@@ -38,143 +32,129 @@
     lg  ≥992px	
     xl  ≥1200px	
     xxl ≥1400px
-*@                    
+*@  
 
-                    <div class="row">  
-                        <div class="d-flex flex-wrap">
-                            <div>
-                                Pratica Esportes:
-                                <InputYesNo Group="esporte" @bind-Value="Model!.PraticaEsporte" />
-                            </div>
+            <div class="card">
+                <div class="card-header align-items-center d-flex">
+                    <h6 class="card-title mb-0 flex-grow-1">HÁBITOS DIÁRIOS</h6>
+                </div>
+                <div class="card-body">                  
 
-                            @if (Model.PraticaEsporte)
+                    <div class="row mb-2">                                                  
+                        <span>Pratica esportes?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="esporte" @bind-Value="Model!.PraticaEsporte" /></div>
+                            @if(Model.PraticaEsporte)
                             {
-                                <div class="flex-grow-1 ms-2">
-                                    Quais:
-                                    <InputText type="text" @bind-Value="Model!.QuaisEsporte" class="form-control" id="inputEsportes" />                            
-                                </div>    
-                            }                        
-                        </div>
-                    </div>
-
-                    <div class="row mt-2">  
-                        <div class="d-flex flex-wrap">
-                            <div>
-                                Lentes de contato:
-                                <InputYesNo Group="lentes-contato" @bind-Value="Model!.UsaLentesContato" />
-                            </div>
-
-                            @if(Model.UsaLentesContato){
-                                <div class="flex-grow-1 ms-2">
-                                    Quais:
-                                    <InputText type="text" @bind-Value="Model!.QuaisLentesContato" class="form-control" id="inputLentes" />                            
-                                </div>    
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisEsporte" class="form-control" id="inputEsporte" placeholder="Quais esportes?" /></div>
                             }
-                        </div>
+                        </div>                        
                     </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
+                    <div class="row mb-2">                                                  
+                        <span>Usa lentes de contato?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="lentes-contato" @bind-Value="Model!.UsaLentesContato" /></div>
+                            @if(Model.UsaLentesContato)
+                            {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisLentesContato" class="form-control" id="inputLentes" placeholder="Quais lentes?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+                    <div class="row mb-2">  
+                        <div>
                             Diabético                                                        
                             <InputYesNo Group="diabetico" @bind-Value="Model!.Diabetico" />                                                                                                                
                         </div>
                     </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-2">
-                            Tabagismo
-                            <InputYesNo Group="tabagismo" @bind-Value="Model!.Tabagismo" />                                                        
-                        </div>
-                        
-                        @if(Model.Tabagismo)
-                        {
-                            <div class="col-md-10">
-                                Quantidade de cigarros/dia:
-                                <InputText type="text" @bind-Value="Model!.CigarrosDiaTabagismo" class="form-control" id="inputTabagismo" />                            
-                            </div>    
-                        }                           
+                    <div class="row mb-2">                                                  
+                        <span>Tabagismo?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="tabagismo" @bind-Value="Model!.Tabagismo" /></div>
+                            @if(Model.Tabagismo) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.CigarrosDiaTabagismo" class="form-control" id="InputTabagismo" placeholder="Quantidade de cigarros por dia" /></div>
+                            }
+                        </div>                        
                     </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-2">
-                            Ingestão de álcool
-                            <InputYesNo Group="alcool" @bind-Value="Model!.BebidaAlcoolica" />                                                        
-                        </div>
-
-                        @if(Model.BebidaAlcoolica)
-                        {
-                            <div class="col-md-9">
-                                Frequência
-                                <InputText type="text" @bind-Value="Model!.FrequenciaBebidaAlcoolica" class="form-control" id="inputAlcool" />                            
-                            </div>    
-                        }
+                    <div class="row mb-2">                                                  
+                        <span>Ingestão de álcool?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="alcool" @bind-Value="Model!.BebidaAlcoolica" /></div>
+                            @if(Model.BebidaAlcoolica) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.FrequenciaBebidaAlcoolica" class="form-control" id="inputAlcool" placeholder="Frequência que ingere álcool" /></div>
+                            }
+                        </div>                        
                     </div>
 
-
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-3">
-                            Drogas
-                            <InputYesNo Group="drogas" @bind-Value="Model!.Drogas" />                                                        
-                        </div>
-
-                        @if(Model.Drogas)
-                        {
-                            <div class="col-md-9">
-                                Quais
-                                <InputText @bind-Value="Model!.QuaisDrogas" class="form-control" id="inputDrogas" />                            
-                            </div>    
-                        }
+                    
+                    <div class="row mb-2">                                                  
+                        <span>Drogas</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="drogas" @bind-Value="Model!.Drogas" /></div>
+                            @if(Model.Drogas) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisDrogas" class="form-control" id="inputDrogas" placeholder="Quais drogas?" /></div>
+                            }
+                        </div>                        
                     </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-5 col-lg-3">
-                            Qualidade do sono
-                            <InputQualidadeSono @bind-Value="Model!.QualidadeSono" />                                                        
+                    
+
+                    <div class="row mb-2 d-flex">  
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Qualidade do sono
+                                <InputQualidadeSono @bind-Value="Model!.QualidadeSono" />                                                        
+                            </div>
+                            
+                            <div class="flex-grow-1">
+                                Horas de sono por noite
+                                <InputText @bind-Value="Model!.HorasNoiteSono" class="form-control" id="inputSono" />                            
+                            </div>                            
                         </div>
-                        
-                        <div class="col-md-7 col-lg-9">
-                            Quantas Horas/Noite
-                            <InputText @bind-Value="Model!.HorasNoiteSono" class="form-control" id="inputSono" />                            
-                        </div>                            
                     </div>
 
-                    <div class="row mt-2 d-flex">  
-                        <div class="col-md-2">
-                            Exposição ao sol                                                       
-                            <InputYesNo Group="exposicao-sol" @bind-Value="Model!.ExposicaoSol" />                                                                                                                
-                        </div>
+                    <div class="row mb-2">  
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Exposição ao sol                                                       
+                                <InputYesNo Group="exposicao-sol" @bind-Value="Model!.ExposicaoSol" />                                                                                                                
+                            </div>
 
-                        <div class="col-md-2">
-                            Filtro solar
-                            <InputYesNo Group="filtro-solar" @bind-Value="Model!.UsaFiltroSolar" />                                                                                                                
-                        </div>
+                            <div class="me-2">
+                                Filtro solar
+                                <InputYesNo Group="filtro-solar" @bind-Value="Model!.UsaFiltroSolar" />                                                                                                                
+                            </div>
 
-                        <div class="col-md-4">
-                            Ingestão de água (copos/dia)
-                            <InputText @bind-Value="Model!.CoposAguaDia" class="form-control" id="inputAgua" />                            
-                        </div>                            
+                            <div class="flex-grow-1">
+                                Ingestão de água (copos/dia)
+                                <InputText @bind-Value="Model!.CoposAguaDia" class="form-control" id="inputAgua" />                            
+                            </div>                        
+                        </div>    
                     </div>
 
                     
                         
                     
 
-                    <div class="row mt-2">                          
+                    <div class="row mb-2">                          
                         <div class="col-12">
                             Alimentos de preferência
-                            <InputText @bind-Value="Model!.AlimentosPreferencia" class="form-control" id="inputAlimentos" />                            
+                            <InputTextArea rows="2" @bind-Value="Model!.AlimentosPreferencia" class="form-control" id="inputAlimentos" />                            
                         </div>                            
                     </div>
 
-                    <div class="row mt-2">                          
+                    <div class="row mb-2">                          
                         <div class="col-12">
                             Dieta
-                            <InputText @bind-Value="Model!.Dieta" class="form-control" id="inputDieta" />                            
+                            <InputTextArea rows="2" @bind-Value="Model!.Dieta" class="form-control" id="inputDieta" />                            
                         </div>                            
                     </div>
 
-                    <div class="row mt-2">                          
-                        <div class="col-md-5 col-lg-2">
+                    <div class="row mb-2">                          
+                        <div class="col-12 col-md-5">
                             Funcionamento intestinal
                             <InputSelect @bind-Value="Model!.FuncionamentoIntestino" class="form-control" id="inputIntestino">
                                 <option value="@FuncionamentoIntestinoEnum.Uma_Duas_VezesDia">1 ou 2 vezes/dia</option>
@@ -183,33 +163,276 @@
                                 <option value="@FuncionamentoIntestinoEnum.Mais_Trez_VezesDia">Mais de 3 vezes/dia</option>                                
                             </InputSelect>
                         </div>                                                    
-
-                        
-
-
                     </div>
 
 
-                    <div class="row mt-2">                          
+                    <div class="row mb-2">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Ciclo menstrual regular
+                                <InputYesNo Group="menstruacao" @bind-Value="Model!.CicloMenstrualRegular" />
+                            </div>                                                    
 
-                        <div class="col-md-3 col-lg-2">
-                            Ciclo menstrual regular
-                            <InputYesNo Group="menstruacao" @bind-Value="Model!.CicloMenstrualRegular" />
-                        </div>                                                    
+                            <div>
+                                Data 1º dia da última menstruação
+                                <InputDate @bind-Value="Model!.DataUltimaMenstruacao" class="form-control" id="inputMenstruacao" />                    
+                            </div>                                                    
+                        </div>
+                    </div>
 
-                        <div class="col-md-3 col-lg-2">
-                            Data 1º dia da última menstruação
-                            <InputDate @bind-Value="Model!.DataUltimaMenstruacao" class="form-control" id="inputMenstruacao" />                    
-                        </div>                                                    
-                        
+                    <div class="row mb-2">
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Gestante
+                                <InputYesNo Group="gravidez" @bind-Value="Model!.Gestante" />
+                            </div>
+
+                            <div class="me-2">
+                                Gestaões
+                                <InputYesNo Group="gestacoes" @bind-Value="Model!.Gestacoes" />
+                            </div>
+
+                            @if(Model.Gestacoes)
+                            {
+                                <div style="max-width: 100px;">
+                                    Quantas
+                                    <InputNumber @bind-Value="Model!.QuantidadeGestacoes" class="form-control" id="inputGestacoes" />
+                                </div>
+                            }                            
+                        </div>
+                    </div>                
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Algum método contraceptivo?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="metodo-contraceptivo" @bind-Value="Model!.MetodoContraceptivo" /></div>
+                            @if(Model.MetodoContraceptivo) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisMetodoContraceptivo" class="form-control" id="inputContraceptivo" placeholder="Qual método contraceptivo?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+                    <div class="row mb-2">                                                  
+                        <span>Cuidados diários?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="cuidados-diarios" @bind-Value="Model!.CuidadosDiarios" /></div>
+                            @if(Model.CuidadosDiarios) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisCuidadosDiarios" class="form-control" id="inputCuidados" placeholder="Quais cuidados?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Já usou ácido na pele?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="acido" @bind-Value="Model!.UtilizouAcidosPele" /></div>
+                            @if(Model.UtilizouAcidosPele) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisAcidosPele" class="form-control" id="inputAcido" placeholder="Quais ácidos utilizou?" /></div>
+                            }
+                        </div>                        
                     </div>
 
                 </div>
             </div>
 
+            <div class="card">
+                <div class="card-header align-items-center d-flex">
+                    <h6 class="card-title mb-0 flex-grow-1">HISTÓRICO CLÍNICO</h6>                    
+                </div>
 
+                <div class="card-body">
+
+                    <div class="row mb-2">                                                  
+                        <span>Fez algum tratamento médico?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="tratamento-medico" @bind-Value="Model.TratamentoMedico" /></div>
+                            @if(Model.TratamentoMedico) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisTratamentoMedico" class="form-control" id="inputTratamentoMedico" placeholder="Quais tratamentos médicos?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui antecedentes alérgicos?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="alergias" @bind-Value="Model.Alergias" /></div>
+                            @if(Model.Alergias) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisAlergias" class="form-control" id="inputAlergias" placeholder="Quais alergias?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Toma medicamentos?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="medicamentos" @bind-Value="Model.Medicamentos" /></div>
+                            @if(Model.Medicamentos) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisMedicamentos" class="form-control" id="inputMedicamentos" placeholder="Quais medicamentos?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui próteses, marcapasso, etc?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="proteses" @bind-Value="Model.Proteses" /></div>
+                            @if(Model.Proteses) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisProteses" class="form-control" id="inputProtese" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Já fez alguma cirurgia?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="cirurgia" @bind-Value="Model.Cirurgia" /></div>
+                            @if(Model.Cirurgia) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisCirurgia" class="form-control" id="inputCirurgia" placeholder="Quais cirurgias?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui histórico familiar oncológico?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="historico-oncologico" @bind-Value="Model.HistoricoFamiliarOncologico" /></div>
+                            @if(Model.HistoricoFamiliarOncologico) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisHistoricoFamiliarOncologico" class="form-control" id="inputOncologico" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
+                    </div>
+                    
+                    
+                    @*TODO CONTINUAR OS AJUSTES AQUI*@                    
+                    <div class="row mb-2">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Histórico familiar doenças
+                                <InputYesNo Group="historico-doencas" @bind-Value="Model!.HistoricoFamiliarDoencas" />                                
+                            </div>
+
+                            @if(Model.HistoricoFamiliarDoencas)
+                            {
+                                <div class="flex-grow-1">
+                                    <br />
+                                    <InputText @bind-Value="Model!.QuaisHistoricoFamiliarDoencas" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Qual histórico familiar de doenças?" />
+                                </div>                            
+                            }                            
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Distúrbios hormonais
+                                <InputYesNo Group="disturbios-homonais" @bind-Value="Model!.DisturbiosHormonais" />                                
+                            </div>
+
+                            @if(Model.DisturbiosHormonais)
+                            {
+                                <div class="flex-grow-1">
+                                    <br />
+                                    <InputText @bind-Value="Model!.QuaisDisturbiosHormonais" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Quais distúrbios hormonais?" />
+                                </div>                            
+                            }                            
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Distúrbios metabólicos
+                                <InputYesNo Group="disturbios-metabolicos" @bind-Value="Model!.DisturbiosMetabolicos" />                                
+                            </div>
+
+                            @if(Model.DisturbiosMetabolicos)
+                            {
+                                <div class="flex-grow-1">
+                                    <br />
+                                    <InputText @bind-Value="Model!.QuaisDisturbiosMetabolicos" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Quais distúrbios metabólicos?" />
+                                </div>                            
+                            }                            
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Epilepsia / consulsões
+                                <InputYesNo Group="epilepsias" @bind-Value="Model!.EplepsiasConvulsao" />                                
+                            </div>
+
+                            @if(Model.EplepsiasConvulsao)
+                            {
+                                <div class="flex-grow-1">
+                                    <br />
+                                    <InputText @bind-Value="Model!.QuaisEplepsiasConvulsao" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Quais?" />
+                                </div>                            
+                            }                            
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Possui tendência a queloides
+                                <InputYesNo Group="tendencia-queloides" @bind-Value="Model!.PossuiTendenciaQueloides" />                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">                                                  
+                        <span >Alterações Psicológicas/Psiquiátricas</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="alteracoes-psico" @bind-Value="Model!.AlteracoesPsicologicas" />                                </div>
+                            @if(Model.AlteracoesPsicologicas)
+                            {
+                                <div class="flex-grow-1" style="min-width:300px" ><InputTextArea rows="1" @bind-Value="Model!.QuaisAlteracoesPsicologicas" class="form-control" id="inputAlteracoesPsico" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+                    <div class="row mb-2">                          
+                        <div class="d-flex flex-wrap">
+                            <div class="me-2">
+                                Tem alguma hérnia abdominal
+                                <InputYesNo Group="hernia-abdominal" @bind-Value="Model!.PossuiHerniaAbdominal" />                                                                
+                            </div>                            
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">                          
+                        <div>
+                            Hipo/hipertensão arterial
+                            <InputYesNo Group="hipertensao" @bind-Value="Model!.HipoHipertensaoArterial" />                                                                
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">                          
+                        <div>
+                            Distúrbio Circulatório
+                            <InputYesNo Group="disturbio-circulatorio" @bind-Value="Model!.DisturbioCirculatorio" />                                                                
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row mt-3 fixed-bottom bg-light p-2 border-top">
+                <div class="d-flex justify-content-end">
+                    <ButtonBack @onclick="ReturnPageAsyn" class="me-1" />
+                    <ButtonSave type="submit"/>                                       
+                </div>
+            </div>
         </EditForm>
-    </MudFocusTrap>
+    </MudFocusTrap> 
 </div>
 
 
@@ -255,5 +478,10 @@
         {
             Log.Error(ex, "Erro ao salvar anamnese");
         }
+    }
+
+    private async Task ReturnPageAsyn()
+    {
+        //NavigationManager.NavigateTo("/clinic/anamnesis");
     }
 }
