@@ -302,7 +302,7 @@
                     <div class="row mb-2">                                                  
                         <span>Possui histórico familiar oncológico?</span>
                         <div class="d-flex flex-wrap">                                
-                            <div class="me-2"><InputYesNo Group="historico-oncologico" @bind-Value="Model.HistoricoFamiliarOncologico" /></div>
+                            <div class="me-2"><InputYesNo Group="oncologico" @bind-Value="Model.HistoricoFamiliarOncologico" /></div>
                             @if(Model.HistoricoFamiliarOncologico) {
                                 <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisHistoricoFamiliarOncologico" class="form-control" id="inputOncologico" placeholder="Quais?" /></div>
                             }
@@ -310,116 +310,87 @@
                     </div>
                     
                     
-                    @*TODO CONTINUAR OS AJUSTES AQUI*@                    
-                    <div class="row mb-2">                          
-                        <div class="d-flex flex-wrap">
-                            <div class="me-2">
-                                Histórico familiar doenças
-                                <InputYesNo Group="historico-doencas" @bind-Value="Model!.HistoricoFamiliarDoencas" />                                
-                            </div>
-
-                            @if(Model.HistoricoFamiliarDoencas)
-                            {
-                                <div class="flex-grow-1">
-                                    <br />
-                                    <InputText @bind-Value="Model!.QuaisHistoricoFamiliarDoencas" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Qual histórico familiar de doenças?" />
-                                </div>                            
-                            }                            
-                        </div>
-                    </div>
-
-                    <div class="row mb-2">                          
-                        <div class="d-flex flex-wrap">
-                            <div class="me-2">
-                                Distúrbios hormonais
-                                <InputYesNo Group="disturbios-homonais" @bind-Value="Model!.DisturbiosHormonais" />                                
-                            </div>
-
-                            @if(Model.DisturbiosHormonais)
-                            {
-                                <div class="flex-grow-1">
-                                    <br />
-                                    <InputText @bind-Value="Model!.QuaisDisturbiosHormonais" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Quais distúrbios hormonais?" />
-                                </div>                            
-                            }                            
-                        </div>
-                    </div>
-
-                    <div class="row mb-2">                          
-                        <div class="d-flex flex-wrap">
-                            <div class="me-2">
-                                Distúrbios metabólicos
-                                <InputYesNo Group="disturbios-metabolicos" @bind-Value="Model!.DisturbiosMetabolicos" />                                
-                            </div>
-
-                            @if(Model.DisturbiosMetabolicos)
-                            {
-                                <div class="flex-grow-1">
-                                    <br />
-                                    <InputText @bind-Value="Model!.QuaisDisturbiosMetabolicos" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Quais distúrbios metabólicos?" />
-                                </div>                            
-                            }                            
-                        </div>
-                    </div>
-
-                    <div class="row mb-2">                          
-                        <div class="d-flex flex-wrap">
-                            <div class="me-2">
-                                Epilepsia / consulsões
-                                <InputYesNo Group="epilepsias" @bind-Value="Model!.EplepsiasConvulsao" />                                
-                            </div>
-
-                            @if(Model.EplepsiasConvulsao)
-                            {
-                                <div class="flex-grow-1">
-                                    <br />
-                                    <InputText @bind-Value="Model!.QuaisEplepsiasConvulsao" class="form-control" id="inputHistoricoFamiliarDoencas" placeholder="Quais?" />
-                                </div>                            
-                            }                            
-                        </div>
-                    </div>
-
-                    <div class="row mb-3">                          
-                        <div class="d-flex flex-wrap">
-                            <div class="me-2">
-                                Possui tendência a queloides
-                                <InputYesNo Group="tendencia-queloides" @bind-Value="Model!.PossuiTendenciaQueloides" />                                
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row mb-3">                                                  
-                        <span >Alterações Psicológicas/Psiquiátricas</span>
+                    <div class="row mb-2">                                                  
+                        <span>Possui histórico familiar de doenças?</span>
                         <div class="d-flex flex-wrap">                                
-                            <div class="me-2"><InputYesNo Group="alteracoes-psico" @bind-Value="Model!.AlteracoesPsicologicas" />                                </div>
-                            @if(Model.AlteracoesPsicologicas)
-                            {
-                                <div class="flex-grow-1" style="min-width:300px" ><InputTextArea rows="1" @bind-Value="Model!.QuaisAlteracoesPsicologicas" class="form-control" id="inputAlteracoesPsico" placeholder="Quais?" /></div>
+                            <div class="me-2"><InputYesNo Group="doencas" @bind-Value="Model.HistoricoFamiliarDoencas" /></div>
+                            @if(Model.HistoricoFamiliarDoencas) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisHistoricoFamiliarDoencas" class="form-control" id="inputDoencas" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
+                    </div>
+                    
+                    <div class="row mb-2">                                                  
+                        <span>Possui distúrbios hormonais?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="hormonais" @bind-Value="Model.DisturbiosHormonais" /></div>
+                            @if(Model.DisturbiosHormonais) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisDisturbiosHormonais" class="form-control" id="inputDisturbiosHormonais" placeholder="Quais?" /></div>
                             }
                         </div>                        
                     </div>
 
-                    <div class="row mb-2">                          
-                        <div class="d-flex flex-wrap">
-                            <div class="me-2">
-                                Tem alguma hérnia abdominal
-                                <InputYesNo Group="hernia-abdominal" @bind-Value="Model!.PossuiHerniaAbdominal" />                                                                
-                            </div>                            
-                        </div>
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui distúrbios metabólicos?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="metabolicos" @bind-Value="Model.DisturbiosMetabolicos" /></div>
+                            @if(Model.DisturbiosMetabolicos) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisDisturbiosMetabolicos" class="form-control" id="inputDisturbiosMetabolicos" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
                     </div>
 
-                    <div class="row mb-2">                          
-                        <div>
-                            Hipo/hipertensão arterial
-                            <InputYesNo Group="hipertensao" @bind-Value="Model!.HipoHipertensaoArterial" />                                                                
-                        </div>
+                    
+                    <div class="row mb-2">                                                  
+                        <span>Epilepsia / convulsões?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="eplepsia" @bind-Value="Model.EplepsiasConvulsao" /></div>
+                            @if(Model.EplepsiasConvulsao) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisEplepsiasConvulsao" class="form-control" id="inputEplepsia" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
                     </div>
 
-                    <div class="row mb-2">                          
-                        <div>
-                            Distúrbio Circulatório
-                            <InputYesNo Group="disturbio-circulatorio" @bind-Value="Model!.DisturbioCirculatorio" />                                                                
-                        </div>
+                    
+                    <div class="row mb-2">                                                  
+                        <span>Possui tendência a queloides?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="queloides" @bind-Value="Model.PossuiTendenciaQueloides" /></div>                            
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Alterações psicológicas/psiquiátricas?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="psicologicas" @bind-Value="Model.AlteracoesPsicologicas" /></div>
+                            @if(Model.AlteracoesPsicologicas) {
+                                <div class="flex-grow-1" style="min-width:300px"><InputTextArea rows="1" @bind-Value="Model!.QuaisAlteracoesPsicologicas" class="form-control" id="inputEplepsia" placeholder="Quais?" /></div>
+                            }
+                        </div>                        
+                    </div>
+
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui hérnia abdominal?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="hernia" @bind-Value="Model.PossuiHerniaAbdominal" /></div>                            
+                        </div>                        
+                    </div>
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui hipo/hipertensão arterial?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="hipertensao" @bind-Value="Model.HipoHipertensaoArterial" /></div>                            
+                        </div>                        
+                    </div>
+
+                    <div class="row mb-2">                                                  
+                        <span>Possui distúrbio circulatório?</span>
+                        <div class="d-flex flex-wrap">                                
+                            <div class="me-2"><InputYesNo Group="circulatorio" @bind-Value="Model.DisturbioCirculatorio" /></div>                            
+                        </div>                        
                     </div>
                 </div>
 

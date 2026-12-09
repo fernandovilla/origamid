@@ -1,0 +1,127 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="corpo">
+    <div class="corpo-toolbar" role="toolbar" aria-label="Ferramentas de desenho">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Ferramenta">
+            <input type="radio" class="btn-check" name="ferr-@_id" id="caneta-@_id"
+                   checked="@(_ferramenta == "caneta")" @onchange="@(() => TrocarFerramenta("caneta"))" />
+            <label class="btn btn-outline-secondary" for="caneta-@_id">Caneta</label>
+
+            <input type="radio" class="btn-check" name="ferr-@_id" id="borracha-@_id"
+                   checked="@(_ferramenta == "borracha")" @onchange="@(() => TrocarFerramenta("borracha"))" />
+            <label class="btn btn-outline-secondary" for="borracha-@_id">Borracha</label>
+        </div>
+
+        <div class="corpo-cores" role="group" aria-label="Cor">
+            @foreach (var c in _cores)
+            {
+                <button type="button" class="corpo-cor @(c == _cor ? "ativa" : "")"
+                        style="background:@c" title="@c" aria-label="Cor @c"
+                        @onclick="() => TrocarCor(c)"></button>
+            }
+        </div>
+
+        <input type="range" class="form-range corpo-espessura" min="1" max="12" step="1"
+               value="@_espessura" @onchange="TrocarEspessura" aria-label="Espessura do traço" />
+
+        <div class="btn-group btn-group-sm ms-auto" role="group">
+            <button type="button" class="btn btn-outline-secondary" @onclick="Desfazer">Desfazer</button>
+            <button type="button" class="btn btn-outline-danger" @onclick="Limpar">Limpar</button>
+        </div>
+    </div>
+
+    <div class="corpo-palco">
+        <img @ref="_img" src="@ImagemFundo" alt="Silhueta corporal, frente e costas" draggable="false" />
+        <canvas @ref="_canvas" aria-label="Área de desenho sobre a silhueta"></canvas>
+    </div>
+</div>
+
+@code {
+    /// <summary>Caminho da imagem de fundo (frente e costas).</summary>
+    [Parameter] public string ImagemFundo { get; set; } = "assets/images/corpo.png";
+
+    /// <summary>Traços do desenho em JSON. Suporta @bind-DesenhoJson.</summary>
+    [Parameter] public string? DesenhoJson { get; set; }
+    [Parameter] public EventCallback<string?> DesenhoJsonChanged { get; set; }
+
+    private readonly string _id = Guid.NewGuid().ToString("N")[..6];
+    private readonly string[] _cores = { "#d6336c", "#1c7ed6", "#2b8a3e", "#f08c00", "#212529" };
+
+    private ElementReference _canvas;
+    private ElementReference _img;
+    private IJSObjectReference? _modulo;
+    private DotNetObjectReference<CanvasCorpo>? _ref;
+
+    private string _ferramenta = "caneta";
+    private string _cor = "#d6336c";
+    private int _espessura = 3;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        //_modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/canvasCorpo.js");
+        _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./Components/CustomControls/CanvasCorpo.razor.js");
+        _ref = DotNetObjectReference.Create(this);
+        await _modulo.InvokeVoidAsync("iniciar", _canvas, _img, _ref, DesenhoJson);
+        await _modulo.InvokeVoidAsync("definirCor", _canvas, _cor);
+        await _modulo.InvokeVoidAsync("definirEspessura", _canvas, _espessura);
+    }
+
+    [JSInvokable]
+    public async Task OnDesenhoAlterado(string json)
+    {
+        DesenhoJson = json;
+        await DesenhoJsonChanged.InvokeAsync(json);
+    }
+
+    private async Task TrocarFerramenta(string f)
+    {
+        _ferramenta = f;
+        if (_modulo is not null) await _modulo.InvokeVoidAsync("definirFerramenta", _canvas, f);
+    }
+
+    private async Task TrocarCor(string c)
+    {
+        _cor = c;
+        if (_ferramenta != "caneta") await TrocarFerramenta("caneta");
+        if (_modulo is not null) await _modulo.InvokeVoidAsync("definirCor", _canvas, c);
+    }
+
+    private async Task TrocarEspessura(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var w)) return;
+        _espessura = w;
+        if (_modulo is not null) await _modulo.InvokeVoidAsync("definirEspessura", _canvas, w);
+    }
+
+    private async Task Desfazer()
+    {
+        if (_modulo is not null) await _modulo.InvokeVoidAsync("desfazer", _canvas);
+    }
+
+    private async Task Limpar()
+    {
+        if (_modulo is not null) await _modulo.InvokeVoidAsync("limpar", _canvas);
+    }
+
+    /// <summary>Retorna o PNG (corpo + desenho) como bytes. Chame via @ref no componente pai.</summary>
+    public async Task<byte[]?> ExportarPngAsync()
+    {
+        if (_modulo is null) return null;
+        var dataUrl = await _modulo.InvokeAsync<string?>("exportarPng", _canvas);
+        if (string.IsNullOrEmpty(dataUrl)) return null;
+        return Convert.FromBase64String(dataUrl[(dataUrl.IndexOf(',') + 1)..]);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_modulo is not null)
+        {
+            try { await _modulo.InvokeVoidAsync("destruir", _canvas); await _modulo.DisposeAsync(); }
+            catch (JSDisconnectedException) { /* circuito Blazor Server já encerrado */ }
+        }
+        _ref?.Dispose();
+    }
+}

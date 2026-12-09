@@ -1,0 +1,65 @@
+.anamnese {
+    --anamnese-cor: #7a3b5c;   /* ameixa da ficha de papel */
+}
+
+.anamnese-titulo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--anamnese-cor);
+    letter-spacing: .02em;
+    margin-bottom: 1.5rem;
+}
+
+.campo-rotulo {
+    font-size: .85rem;
+    color: #212529;
+    margin-bottom: 0;
+}
+
+/* Campo "sublinhado", como na ficha de papel */
+.campo-linha {
+    border: 0;
+    border-bottom: 1px solid #212529;
+    border-radius: 0;
+    padding-inline: 0;
+    background: transparent;
+}
+.campo-linha:focus {
+    box-shadow: none;
+    border-bottom: 2px solid var(--anamnese-cor);
+}
+
+/* Observações com linhas de caderno */
+.observacoes {
+    --altura-linha: 2rem;
+    /* border: 0; */
+    /* border-radius: 0; */
+    padding: 0 8px;
+    line-height: var(--altura-linha);
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--altura-linha) - 1px),
+        var(--vz-input-border-custom) calc(var(--altura-linha) - 1px),
+        var(--vz-input-border-custom) var(--altura-linha));
+    background-attachment: local;
+    resize: vertical;
+}
+/* .observacoes:focus { box-shadow: none; background-color: #fbf4f8; } */
+
+.btn-anamnese {
+    background: var(--anamnese-cor);
+    border-color: var(--anamnese-cor);
+    color: #fff;
+}
+.btn-anamnese:hover, .btn-anamnese:focus-visible {
+    background: #62304a;
+    border-color: #62304a;
+    color: #fff;
+}
+
+@media print {
+    .sem-impressao { display: none !important; }
+}

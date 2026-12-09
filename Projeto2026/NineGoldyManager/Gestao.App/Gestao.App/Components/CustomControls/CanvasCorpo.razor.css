@@ -1,0 +1,52 @@
+.corpo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    margin-bottom: .5rem;
+}
+
+.corpo-cores { display: flex; gap: .4rem; }
+
+.corpo-cor {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #adb5bd;
+    padding: 0;
+}
+.corpo-cor.ativa { box-shadow: 0 0 0 2px #212529; }
+
+.corpo-espessura { width: 6rem; margin: 0; }
+
+/* O palco acompanha a proporção da imagem; o canvas cobre exatamente a imagem */
+.corpo-palco {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    line-height: 0;
+    background: #fff;
+    /* border: 1px solid #dee2e6; */
+}
+
+.corpo-palco img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.corpo-palco canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;                 /* essencial: impede rolagem/zoom ao desenhar com o dedo */
+    -webkit-touch-callout: none;
+    user-select: none;
+    cursor: crosshair;
+}

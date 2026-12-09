@@ -1,0 +1,115 @@
+@page "/clinic/anamnesis/page1"
+@* No .NET 8+ (Blazor Web App) a página precisa de interatividade para JS interop e eventos: *@
+@rendermode InteractiveServer
+@using Gestao.App.Components.CustomControls
+
+
+<PageTitle>Anamnese</PageTitle>
+
+<h5 class="mb-2">
+    Anamnese
+</h5>
+
+<div class="overflow-y-visible overflow-x-visible">
+
+    <MudFocusTrap>
+    
+        <div class="card">
+
+            <div class="card-body">
+                <div class="row mb-2">
+                    
+                     <div class="col-12 col-md-6">
+                        <SearchCustomer SelectedCustomer="SelectedCustomerAsync" Value="@Customer?.Name" DelaySeconds="1" />                                    
+                    </div>
+
+                    <div class="col-12 col-md-2">
+                        <label for="data" class="form-label">Data:</label>
+                        <InputDate id="data" class="form-control" @bind-Value="Ficha.Data" />
+                    </div>    
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-12 col-lg-6">
+                        <TabelaMedidas Titulo="Lado Esquerdo" Itens="Ficha.LadoEsquerdo" />
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <TabelaMedidas Titulo="Lado Direito" Itens="Ficha.LadoDireito" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-lg-6">
+                        <label for="obs" class="campo-rotulo">Observações</label>
+                        <textarea id="obs" class="observacoes form-control" rows="10" @bind="Ficha.Observacoes" @bind:event="oninput"></textarea>
+                    </div>
+                    <div class="col-12 col-lg-6 card p-2">
+                        <CanvasCorpo @ref="_corpo" @bind-DesenhoJson="Ficha.DesenhoJson" />
+                    </div>
+                </div>
+
+                @* <div class="row mt-3 fixed-bottom bg-light p-2 border-top">
+                    <button type="button" class="btn btn-outline-secondary" @onclick="Imprimir">Imprimir</button>
+                    <button type="button" class="btn btn-anamnese" @onclick="Salvar" disabled="@_salvando">
+                        @(_salvando ? "Salvando..." : "Salvar")
+                    </button>
+                </div> *@
+
+                <div class="row mt-3 fixed-bottom bg-light p-2 border-top">
+                    <div class="d-flex justify-content-end">
+                        <ButtonBack @onclick="ReturnPageAsyn" class="me-1" />
+                        <ButtonSave type="submit"/>                                       
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+        
+    </MudFocusTrap>
+
+    
+
+    @if (_mensagem is not null)
+    {
+        <div class="alert alert-success mt-3 sem-impressao" role="status">@_mensagem</div>
+    }
+</div>
+
+@code {
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+    // [Inject] private IAnamneseService Servico { get; set; } = default!;   // seu serviço/repositório
+
+    private Customer? Customer { get; set; }
+    private FichaAnamnese Ficha { get; set; } = new();
+    private CanvasCorpo? _corpo;
+    private bool _salvando;
+    private string? _mensagem;
+
+    private async Task Salvar()
+    {
+        _salvando = true;
+        _mensagem = null;
+
+        // PNG final (corpo + desenho) para relatório/PDF; o JSON vetorial já está em Ficha.DesenhoJson
+        if (_corpo is not null)
+            Ficha.DesenhoPng = await _corpo.ExportarPngAsync();
+
+        // await Servico.SalvarAsync(Ficha);
+
+        _salvando = false;
+        _mensagem = "Anamnese salva.";
+    }
+
+    private async Task ReturnPageAsyn()
+    {
+
+    }
+
+    private async Task SelectedCustomerAsync(Customer customer)
+    {
+        Customer = customer;        
+    }
+
+    private async Task Imprimir() => await JS.InvokeVoidAsync("window.print");
+}

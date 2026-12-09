@@ -1,0 +1,37 @@
+@using Gestao.App.Components.Pages.Clinic.Anamnesis
+
+<section class="medidas">
+    <label class="form-label">@Titulo</label>
+    <div class="table-responsive">
+        <table class="table table-borderless table-centered align-middle table-nowrap mb-0 table-container medidas-tabela">
+            @* table table-sm medidas-tabela mb-0 *@            
+            <thead class="text-muted table-light">
+                <tr>
+                    <th scope="col" class="col-regiao">Região</th>
+                    <th scope="col">Med. 1</th>
+                    <th scope="col">Med. 2</th>
+                    <th scope="col">Final</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Itens)
+                {
+                    <tr>
+                        <th scope="row" class="col-regiao">@m.Regiao</th>
+                        <td><input type="number" step="0.1" min="0" inputmode="decimal" class="form-control form-control-sm"
+                                   aria-label="@m.Regiao, medida 1 (cm)" @bind="m.Med1" /></td>
+                        <td><input type="number" step="0.1" min="0" inputmode="decimal" class="form-control form-control-sm"
+                                   aria-label="@m.Regiao, medida 2 (cm)" @bind="m.Med2" /></td>
+                        <td><input type="number" step="0.1" min="0" inputmode="decimal" class="form-control form-control-sm"
+                                   aria-label="@m.Regiao, medida final (cm)" @bind="m.Final" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter, EditorRequired] public List<MedidaRegiao> Itens { get; set; } = new();
+}
