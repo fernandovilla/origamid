@@ -2,32 +2,33 @@
 @inject IJSRuntime JS
 
 <div class="corpo">
-    <div class="corpo-toolbar" role="toolbar" aria-label="Ferramentas de desenho">
-        <div class="btn-group btn-group-sm" role="group" aria-label="Ferramenta">
-            <input type="radio" class="btn-check" name="ferr-@_id" id="caneta-@_id"
-                   checked="@(_ferramenta == "caneta")" @onchange="@(() => TrocarFerramenta("caneta"))" />
-            <label class="btn btn-outline-secondary" for="caneta-@_id">Caneta</label>
+    <div class="corpo-toolbar d-flex justify-content-start align-items-center" role="toolbar" aria-label="Ferramentas de desenho">
 
-            <input type="radio" class="btn-check" name="ferr-@_id" id="borracha-@_id"
-                   checked="@(_ferramenta == "borracha")" @onchange="@(() => TrocarFerramenta("borracha"))" />
-            <label class="btn btn-outline-secondary" for="borracha-@_id">Borracha</label>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Ferramenta">
+            <input type="radio" class="btn-check" name="ferr-@_id" id="caneta-@_id" checked="@(_ferramenta == "caneta")" @onchange="@(() => TrocarFerramenta("caneta"))" />
+            <label class="btn btn-outline-secondary m-0" for="caneta-@_id" style="font-size: 1rem;"><i class="ri-ball-pen-fill"></i></label>
+
+            <input type="radio" class="btn-check" name="ferr-@_id" id="borracha-@_id" checked="@(_ferramenta == "borracha")" @onchange="@(() => TrocarFerramenta("borracha"))" />
+            <label class="btn btn-outline-secondary m-0" for="borracha-@_id" style="font-size: 1rem;"><i class="ri-eraser-fill"></i></label>
         </div>
 
         <div class="corpo-cores" role="group" aria-label="Cor">
             @foreach (var c in _cores)
             {
-                <button type="button" class="corpo-cor @(c == _cor ? "ativa" : "")"
-                        style="background:@c" title="@c" aria-label="Cor @c"
-                        @onclick="() => TrocarCor(c)"></button>
+                <button type="button" class="corpo-cor @(c == _cor ? "ativa" : "")" style="background:@c" title="@c" aria-label="Cor @c"@onclick="() => TrocarCor(c)"></button>
             }
         </div>
 
-        <input type="range" class="form-range corpo-espessura" min="1" max="12" step="1"
-               value="@_espessura" @onchange="TrocarEspessura" aria-label="Espessura do traço" />
+        <div class="d-flex align-items-center">
+            <label class="m-0 pr-2">Traço: </label>
+            <input type="range" class="form-range corpo-espessura" min="1" max="20" step="1" value="@_espessura" @onchange="TrocarEspessura" aria-label="Espessura do traço" />
+        </div>
 
-        <div class="btn-group btn-group-sm ms-auto" role="group">
-            <button type="button" class="btn btn-outline-secondary" @onclick="Desfazer">Desfazer</button>
-            <button type="button" class="btn btn-outline-danger" @onclick="Limpar">Limpar</button>
+        <div class="flex-grow-1 d-flex justify-content-end">
+            <div class="btn-group btn-group-sm ms-auto" role="group" style="border: 1px solid blue;">
+                <button type="button" class="btn btn-outline-secondary" @onclick="Desfazer">Desfazer</button>
+                <button type="button" class="btn btn-outline-danger" @onclick="Limpar">Limpar</button>
+            </div>
         </div>
     </div>
 
@@ -61,7 +62,6 @@
     {
         if (!firstRender) return;
 
-        //_modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/canvasCorpo.js");
         _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./Components/CustomControls/CanvasCorpo.razor.js");
         _ref = DotNetObjectReference.Create(this);
         await _modulo.InvokeVoidAsync("iniciar", _canvas, _img, _ref, DesenhoJson);
