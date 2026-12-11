@@ -1,0 +1,48 @@
+
+1 - Text: [maxlength,lines]
+2 - Bool
+3 - Numeric
+4 - Options: [option_display, option_value]
+	
+{
+	fields: [
+		{
+			field_id: 1,
+			field_label: "Pratica esporte?",
+			placeholder: "",
+			field_dependency: "",
+			type: 2,			
+			type_properies: ""
+		}, {
+			field_id: 2,
+			field_label: "",
+			placeholder: "Quais esportes?",
+			field_dependency: "1",
+			type: 1,			
+			type_properies: "maxlength:500;lines:1"
+		}, {
+			field_id: 3,
+			field_label: "Qualidade do sono",
+			placeholder: "",
+			field_dependency: "",
+			type: 4,			
+			type_properies: "[{option_display:"Bom", option_value: 0}, {option_display:"Regular", option_value: 1}, {option_display:"Ruim", option_value: 2]"
+		}
+	]
+}	
+
+
+Tabelas:
+Anamnese
+    Id
+    CustomerId
+    Data
+    Medidas...
+    Fields
+
+AnamneseFields
+    Id
+    AnamneseId
+    FieldId
+    Value
+

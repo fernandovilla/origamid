@@ -44,7 +44,9 @@
                         <textarea id="obs" class="observacoes form-control" rows="10" @bind="Ficha.Observacoes" @bind:event="oninput"></textarea>
                     </div>
                     <div class="col-12 col-lg-6 card p-2">
-                        <CanvasCorpo @ref="_corpo" @bind-DesenhoJson="Ficha.DesenhoJson" />
+                        @* <CanvasCorpo @ref="_corpo" @bind-DesenhoJson="Ficha.DesenhoJson" /> *@
+                        <CanvasCorpo @ref="_corpo" DesenhoJsonChanged="OnDesenhoJsonChangedAsync" />
+                        @Ficha.DesenhoJson
                     </div>
                 </div>
 
@@ -110,6 +112,11 @@
     private async Task SelectedCustomerAsync(Customer customer)
     {
         Customer = customer;        
+    }
+
+    private async Task OnDesenhoJsonChangedAsync(string? json)
+    {
+        Ficha.DesenhoJson = json;
     }
 
     private async Task Imprimir() => await JS.InvokeVoidAsync("window.print");

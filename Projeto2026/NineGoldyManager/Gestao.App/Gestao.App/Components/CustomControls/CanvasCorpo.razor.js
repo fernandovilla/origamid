@@ -48,9 +48,17 @@ export function destruir(canvas) {
     estados.delete(canvas);
 }
 
-export function definirFerramenta(canvas, f) { const e = estados.get(canvas); if (e) e.ferramenta = f; }
-export function definirCor(canvas, c)        { const e = estados.get(canvas); if (e) e.cor = c; }
-export function definirEspessura(canvas, w)  { const e = estados.get(canvas); if (e) e.espessura = w; }
+export function definirFerramenta(canvas, f) { 
+    const e = estados.get(canvas); if (e) e.ferramenta = f; 
+}
+
+export function definirCor(canvas, c) { 
+    const e = estados.get(canvas); if (e) e.cor = c; 
+}
+
+export function definirEspessura(canvas, w) { 
+    const e = estados.get(canvas); if (e) e.espessura = w; 
+}
 
 export function desfazer(canvas) {
     const est = estados.get(canvas);
@@ -97,11 +105,14 @@ function ajustarTamanho(est) {
     const dpr = window.devicePixelRatio || 1;
     const w = Math.round(canvas.clientWidth * dpr);
     const h = Math.round(canvas.clientHeight * dpr);
+
     if (w === 0 || h === 0) return;
+
     if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
     }
+
     redesenhar(est);
 }
 
@@ -113,6 +124,7 @@ function posicao(est, e) {
 function aoPressionar(est, e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (est.pointerId !== null) return; // ignora segundo dedo
+    
     e.preventDefault();
     est.pointerId = e.pointerId;
     est.canvas.setPointerCapture(e.pointerId);
@@ -155,7 +167,11 @@ function apagarEm(est, e) {
     const raio = 14;
     const antes = est.tracos.length;
     est.tracos = est.tracos.filter(t => !tracoTocado(t, px, py, raio, r.width, r.height));
-    if (est.tracos.length !== antes) { redesenhar(est); notificar(est); }
+
+    if (est.tracos.length !== antes) { 
+        redesenhar(est); 
+        notificar(est); 
+    }
 }
 
 function tracoTocado(t, px, py, raio, W, H) {
@@ -180,7 +196,9 @@ function redesenhar(est) {
     const { ctx, canvas } = est;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const t of est.tracos) desenharTraco(ctx, t, canvas.width, canvas.height);
-    if (est.atual) desenharTraco(ctx, est.atual, canvas.width, canvas.height);
+    if (est.atual) {
+        desenharTraco(ctx, est.atual, canvas.width, canvas.height);
+    }
 }
 
 function desenharTraco(ctx, t, W, H) {
@@ -196,13 +214,16 @@ function desenharTraco(ctx, t, W, H) {
         ctx.fill();
         return;
     }
+
     ctx.beginPath();
     ctx.moveTo(p[0][0] * W, p[0][1] * H);
+
     for (let i = 1; i < p.length - 1; i++) {
         const mx = (p[i][0] + p[i+1][0]) / 2 * W;
         const my = (p[i][1] + p[i+1][1]) / 2 * H;
         ctx.quadraticCurveTo(p[i][0] * W, p[i][1] * H, mx, my); // suaviza o traço
     }
+
     const u = p[p.length - 1];
     ctx.lineTo(u[0] * W, u[1] * H);
     ctx.stroke();
